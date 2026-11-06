@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for Arcane-deployed compose stacks",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/London",
+  "enabledManagers": ["docker-compose"],
+  "packageRules": [
+    {
+      "description": "Self-built images: versioned by our own CI, and not reachable from Mend's cloud",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["registry.internal.taucetifive.com/**"],
+      "enabled": false
+    },
+    {
+      "description": "Auto-merge minor and patch bumps; repos have no CI, so don't wait for checks",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "ignoreTests": true
+    },
+    {
+      "description": "Jellyfin upgrades have reset transcoding settings (jellyfin/jellyfin#18584), so always review",
+      "matchPackageNames": ["lscr.io/linuxserver/jellyfin"],
+      "automerge": false
+    },
+    {
+      "description": "Recreating gluetun alone has cut tinyproxy off from the network, so always review",
+      "matchPackageNames": ["qmcgaw/gluetun"],
+      "automerge": false
+    },
+    {
+      "description": "linuxserver.io tags, e.g. 12.4ubu2604-ls58 and v0.9.1.4-ls130",
+      "matchPackageNames": ["lscr.io/linuxserver/**"],
+      "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:\\.(?<build>\\d+))?(?<compatibility>ubu\\d+)?-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "hotio tags, e.g. release-6.4.4.10685 and release-5.1.2",
+      "matchPackageNames": ["ghcr.io/hotio/**"],
+      "versioning": "regex:^(?<compatibility>release)-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:\\.(?<build>\\d+))?$"
+    }
+  ]
+}
