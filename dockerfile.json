@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Add-on: also update Dockerfile FROM tags. Extend after the default preset.",
+  "enabledManagers": ["docker-compose", "dockerfile"]
+}
