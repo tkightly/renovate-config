@@ -8,8 +8,7 @@ Each stack repo extends it from its own `renovate.json`:
 { "extends": ["github>tkightly/renovate-config"] }
 ```
 
-- Minor and patch image bumps auto-merge; majors open a PR.
-- Jellyfin and gluetun always open a PR.
+- Minor and patch image bumps auto-merge, only between 02:00 and 06:00 London time (each merge redeploys its stack); majors open a PR.
 - PRs that need review are assigned to @tkightly; auto-merged ones aren't (`assignAutomerge` defaults to false).
 - `registry.internal.taucetifive.com` images are skipped (versioned by their own CI).
 
