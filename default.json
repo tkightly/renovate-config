@@ -3,6 +3,7 @@
   "description": "Shared Renovate preset for Arcane-deployed compose stacks",
   "extends": ["config:recommended"],
   "timezone": "Europe/London",
+  "assignees": ["tkightly"],
   "enabledManagers": ["docker-compose"],
   "packageRules": [
     {
