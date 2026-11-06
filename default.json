@@ -4,6 +4,7 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/London",
   "assignees": ["tkightly"],
+  "automergeSchedule": ["* 2-5 * * *"],
   "enabledManagers": ["docker-compose"],
   "packageRules": [
     {
@@ -17,16 +18,6 @@
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
       "ignoreTests": true
-    },
-    {
-      "description": "Jellyfin upgrades have reset transcoding settings (jellyfin/jellyfin#18584), so always review",
-      "matchPackageNames": ["lscr.io/linuxserver/jellyfin"],
-      "automerge": false
-    },
-    {
-      "description": "Recreating gluetun alone has cut tinyproxy off from the network, so always review",
-      "matchPackageNames": ["qmcgaw/gluetun"],
-      "automerge": false
     },
     {
       "description": "linuxserver.io tags, e.g. 12.4ubu2604-ls58 and v0.9.1.4-ls130",
