@@ -12,4 +12,23 @@ Each stack repo extends it from its own `renovate.json`:
 - PRs that need review are assigned to @tkightly; auto-merged ones aren't (`assignAutomerge` defaults to false).
 - `registry.internal.taucetifive.com` images are skipped (versioned by their own CI).
 
+## Add-ons
+
+App repos add these after the default preset:
+
+| Preset | Effect |
+|---|---|
+| `github>tkightly/renovate-config:dockerfile` | Also updates Dockerfile `FROM` tags |
+| `github>tkightly/renovate-config:ci` | Auto-merges only once CI checks pass (the default ignores checks, since stack repos have none) |
+
+```json
+{
+  "extends": [
+    "github>tkightly/renovate-config",
+    "github>tkightly/renovate-config:dockerfile",
+    "github>tkightly/renovate-config:ci"
+  ]
+}
+```
+
 The Mend Renovate app must be installed on this repo as well as the stack repos, or private repos can't read the preset.
