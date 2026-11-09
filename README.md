@@ -9,7 +9,7 @@ Each stack repo extends it from its own `renovate.json`:
 ```
 
 - Minor and patch image bumps auto-merge, only between 02:00 and 06:00 London time (each merge redeploys its stack); majors open a PR.
-- PRs that need review are assigned to @tkightly; auto-merged ones aren't (`assignAutomerge` defaults to false).
+- PRs that need review are assigned to @tkightly, who is also requested as a reviewer; auto-merged ones aren't (`assignAutomerge` defaults to false and covers both).
 - `registry.internal.taucetifive.com` images are skipped (versioned by their own CI).
 
 ## Add-ons

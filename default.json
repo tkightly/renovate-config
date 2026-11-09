@@ -4,6 +4,7 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/London",
   "assignees": ["tkightly"],
+  "reviewers": ["tkightly"],
   "automergeSchedule": ["* 2-5 * * *"],
   "enabledManagers": ["docker-compose"],
   "packageRules": [
