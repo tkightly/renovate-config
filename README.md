@@ -8,10 +8,10 @@ Each stack repo extends it from its own `renovate.json`:
 { "extends": ["github>tkightly/renovate-config"] }
 ```
 
-- Minor and patch image bumps auto-merge, only on Saturdays between 00:00 and 06:00 London time (each merge redeploys its stack); majors open a PR.
+- Minor and patch image bumps auto-merge, only between 22:00 Friday and 08:00 Saturday London time (each merge redeploys its stack); majors open a PR.
 - PRs that need review are assigned to @tkightly, who is also requested as a reviewer; auto-merged ones aren't (`assignAutomerge` defaults to false and covers both).
 - Dockerfile `FROM` tags, Go modules and npm packages are updated too.
-- Non-major Go and npm bumps are grouped into one PR per manager and auto-merge on Sundays between 00:00 and 06:00, only once CI checks pass; a repo without CI gets the PR to review instead.
+- Non-major Go and npm bumps are grouped into one PR per manager and auto-merge between 22:00 Saturday and 08:00 Sunday, only once CI checks pass; a repo without CI gets the PR to review instead.
 - `registry.internal.taucetifive.com` images are skipped (versioned by their own CI).
 
 `:dockerfile` is now a deprecated no-op kept for compatibility; drop it from `extends`.
