@@ -1,12 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate preset for Arcane-deployed compose stacks",
+  "description": "Shared Renovate preset for Arcane-deployed compose stacks and app repos",
   "extends": ["config:recommended"],
   "timezone": "Europe/London",
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
   "automergeSchedule": ["* 0-5 * * 6"],
-  "enabledManagers": ["docker-compose"],
+  "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm"],
+  "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
       "description": "Self-built images: versioned by our own CI, and not reachable from Mend's cloud",
@@ -19,6 +20,24 @@
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
       "ignoreTests": true
+    },
+    {
+      "description": "Package auto-merges always wait for checks, so a repo without CI gets a PR instead; they also wait for Sunday night, a day after image ones",
+      "matchManagers": ["gomod", "npm"],
+      "ignoreTests": false,
+      "automergeSchedule": ["* 0-5 * * 0"]
+    },
+    {
+      "description": "One PR for all non-major Go module bumps",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Go modules (non-major)"
+    },
+    {
+      "description": "One PR for all non-major npm bumps",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm (non-major)"
     },
     {
       "description": "linuxserver.io tags, e.g. 12.4ubu2604-ls58 and v0.9.1.4-ls130",

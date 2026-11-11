@@ -1,5 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Add-on: also update Dockerfile FROM tags. Extend after the default preset.",
-  "enabledManagers": ["docker-compose", "dockerfile"]
+  "description": "Deprecated no-op: the default preset now updates Dockerfiles. Kept so repos still extending it don't break; drop it from their extends."
 }
