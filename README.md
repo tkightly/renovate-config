@@ -43,7 +43,7 @@ It needs two repo secrets:
 
 | Secret | Value |
 |---|---|
-| `PR_DIGEST_TOKEN` | Fine-grained PAT for all repos, read-only: Pull requests, Commit statuses, Checks (Metadata is added automatically) |
+| `PR_DIGEST_TOKEN` | Fine-grained PAT for all repos, read-only: Pull requests, Contents, Commit statuses, Checks (Metadata is added automatically) |
 | `PR_DIGEST_DISCORD_WEBHOOK` | Discord channel webhook URL |
 
 Preview locally with `OWNER=tkightly python3 scripts/pr-digest.py --dry-run`.
