@@ -1,6 +1,6 @@
 # renovate-config
 
-Shared [Renovate](https://docs.renovatebot.com/) preset for the compose stacks Arcane deploys.
+Shared [Renovate](https://docs.renovatebot.com/) preset for the compose stacks and apps Arcane deploys.
 
 Each stack repo extends it from its own `renovate.json`:
 
@@ -10,24 +10,24 @@ Each stack repo extends it from its own `renovate.json`:
 
 - Minor and patch image bumps auto-merge, only on Saturdays between 00:00 and 06:00 London time (each merge redeploys its stack); majors open a PR.
 - PRs that need review are assigned to @tkightly, who is also requested as a reviewer; auto-merged ones aren't (`assignAutomerge` defaults to false and covers both).
+- Dockerfile `FROM` tags, Go modules and npm packages are updated too.
+- Non-major Go and npm bumps are grouped into one PR per manager and auto-merge on Sundays between 00:00 and 06:00, only once CI checks pass; a repo without CI gets the PR to review instead.
 - `registry.internal.taucetifive.com` images are skipped (versioned by their own CI).
+
+`:dockerfile` is now a deprecated no-op kept for compatibility; drop it from `extends`.
 
 ## Add-ons
 
-App repos add these after the default preset:
+App repos with CI add this after the default preset:
 
 | Preset | Effect |
 |---|---|
-| `github>tkightly/renovate-config:dockerfile` | Also updates Dockerfile `FROM` tags |
-| `github>tkightly/renovate-config:packages` | Also updates Go modules and npm packages (implies `:dockerfile`); non-major bumps are grouped into one PR per manager and auto-merge on Sundays between 00:00 and 06:00 |
-| `github>tkightly/renovate-config:ci` | Auto-merges only once CI checks pass (the default ignores checks, since stack repos have none) |
+| `github>tkightly/renovate-config:ci` | Image auto-merges also wait for CI checks (the default ignores checks, since stack repos have none) |
 
 ```json
 {
   "extends": [
     "github>tkightly/renovate-config",
-    "github>tkightly/renovate-config:dockerfile",
-    "github>tkightly/renovate-config:packages",
     "github>tkightly/renovate-config:ci"
   ]
 }
