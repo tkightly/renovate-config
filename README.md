@@ -34,3 +34,16 @@ App repos with CI add this after the default preset:
 ```
 
 The Mend Renovate app must be installed on this repo as well as the stack repos, or private repos can't read the preset.
+
+## PR digest
+
+`.github/workflows/pr-digest.yml` posts every open PR across @tkightly's (non-archived) repos to Discord daily at 08:00 UTC, grouped into Renovate and other PRs, with each PR's CI state. It can also be run by hand from the Actions tab.
+
+It needs two repo secrets:
+
+| Secret | Value |
+|---|---|
+| `PR_DIGEST_TOKEN` | Fine-grained PAT for all repos, read-only: Pull requests, Commit statuses, Checks (Metadata is added automatically) |
+| `PR_DIGEST_DISCORD_WEBHOOK` | Discord channel webhook URL |
+
+Preview locally with `OWNER=tkightly python3 scripts/pr-digest.py --dry-run`.
