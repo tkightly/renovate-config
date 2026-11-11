@@ -39,15 +39,24 @@ def fetch_prs(owner):
                 "-f", f"q=is:pr is:open archived:false user:{owner}"]
         if after:
             args += ["-f", f"after={after}"]
-        search = json.loads(subprocess.check_output(args))["data"]["search"]
-        prs += search["nodes"]
+        # gh exits non-zero on any GraphQL error, even when the rest of the
+        # response came back, so keep the data and report what was denied
+        result = subprocess.run(args, capture_output=True, text=True)
+        response = json.loads(result.stdout) if result.stdout.strip() else {}
+        for error in response.get("errors", []):
+            print(f"GraphQL error at {'.'.join(map(str, error.get('path', [])))}: {error['message']}", file=sys.stderr)
+        if not (response.get("data") or {}).get("search"):
+            sys.exit(f"PR search failed: {result.stderr.strip()}")
+        search = response["data"]["search"]
+        prs += [pr for pr in search["nodes"] if pr and pr.get("repository")]
         if not search["pageInfo"]["hasNextPage"]:
             return prs
         after = search["pageInfo"]["endCursor"]
 
 
 def format_pr(pr, now):
-    rollup = pr["commits"]["nodes"][0]["commit"]["statusCheckRollup"]
+    commits = (pr.get("commits") or {}).get("nodes") or [{}]
+    rollup = (commits[0].get("commit") or {}).get("statusCheckRollup")
     ci = CI_ICONS.get(rollup["state"], "") if rollup else ""
     age = (now - datetime.fromisoformat(pr["createdAt"].replace("Z", "+00:00"))).days
     draft = " (draft)" if pr["isDraft"] else ""
