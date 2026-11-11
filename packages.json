@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Add-on: also update Go modules and npm packages, grouped per manager. Extend after the default preset.",
+  "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Package auto-merges wait for Sunday night, a day after image ones",
+      "matchManagers": ["gomod", "npm"],
+      "automergeSchedule": ["* 0-5 * * 0"]
+    },
+    {
+      "description": "One PR for all non-major Go module bumps",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Go modules (non-major)"
+    },
+    {
+      "description": "One PR for all non-major npm bumps",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "npm (non-major)"
+    }
+  ]
+}
