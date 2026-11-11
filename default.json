@@ -5,7 +5,7 @@
   "timezone": "Europe/London",
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
-  "automergeSchedule": ["* 0-5 * * 6"],
+  "automergeSchedule": ["* 22-23 * * 5", "* 0-7 * * 6"],
   "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm"],
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
@@ -22,10 +22,10 @@
       "ignoreTests": true
     },
     {
-      "description": "Package auto-merges always wait for checks, so a repo without CI gets a PR instead; they also wait for Sunday night, a day after image ones",
+      "description": "Package auto-merges always wait for checks, so a repo without CI gets a PR instead; they also merge a night after image ones",
       "matchManagers": ["gomod", "npm"],
       "ignoreTests": false,
-      "automergeSchedule": ["* 0-5 * * 0"]
+      "automergeSchedule": ["* 22-23 * * 6", "* 0-7 * * 0"]
     },
     {
       "description": "One PR for all non-major Go module bumps",
