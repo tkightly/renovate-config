@@ -7,14 +7,14 @@
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
   "automergeSchedule": ["* 22-23 * * 5", "* 0-7 * * 6"],
-  "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm"],
+  "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions"],
   "postUpdateOptions": ["gomodTidy"],
   "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "packageRules": [
     {
-      "description": "Self-built images: versioned by our own CI, and not reachable from Mend's cloud",
+      "description": "Self-built images: versioned by our own CI, and private or not reachable from Mend's cloud",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["registry.internal.taucetifive.com/**"],
+      "matchPackageNames": ["registry.internal.taucetifive.com/**", "ghcr.io/tkightly/**"],
       "enabled": false
     },
     {
@@ -24,8 +24,8 @@
       "ignoreTests": true
     },
     {
-      "description": "Package auto-merges always wait for checks, so a repo without CI gets a PR instead; they also merge a night after image ones",
-      "matchManagers": ["gomod", "npm"],
+      "description": "Package and Actions auto-merges always wait for checks, so a repo without CI gets a PR instead; they also merge a night after image ones",
+      "matchManagers": ["gomod", "npm", "github-actions"],
       "ignoreTests": false,
       "automergeSchedule": ["* 22-23 * * 6", "* 0-7 * * 0"]
     },
@@ -40,6 +40,12 @@
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "npm (non-major)"
+    },
+    {
+      "description": "One PR for all non-major GitHub Actions and shared workflow bumps",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions (non-major)"
     },
     {
       "description": "linuxserver.io tags, e.g. 12.4ubu2604-ls58 and v0.9.1.4-ls130",
