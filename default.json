@@ -3,6 +3,7 @@
   "description": "Shared Renovate preset for Arcane-deployed compose stacks and app repos",
   "extends": ["config:recommended"],
   "timezone": "Europe/London",
+  "prHourlyLimit": 0,
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
   "automergeSchedule": ["* 22-23 * * 5", "* 0-7 * * 6"],
