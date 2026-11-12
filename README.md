@@ -13,6 +13,7 @@ Each stack repo extends it from its own `renovate.json`:
 - Dockerfile `FROM` tags, Go modules and npm packages are updated too.
 - Non-major Go and npm bumps are grouped into one PR per manager and auto-merge between 22:00 Saturday and 08:00 Sunday, only once CI checks pass; a repo without CI gets the PR to review instead.
 - `registry.internal.taucetifive.com` images are skipped (versioned by their own CI).
+- No hourly cap on new PRs (`config:recommended` allows 2 an hour, which left updates queued as "Rate-Limited" on the Dependency Dashboard); the default limit of 10 open PRs still applies.
 
 `:dockerfile` is now a deprecated no-op kept for compatibility; drop it from `extends`.
 
