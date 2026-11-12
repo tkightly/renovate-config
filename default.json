@@ -8,6 +8,7 @@
   "automergeSchedule": ["* 22-23 * * 5", "* 0-7 * * 6"],
   "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm"],
   "postUpdateOptions": ["gomodTidy"],
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "packageRules": [
     {
       "description": "Self-built images: versioned by our own CI, and not reachable from Mend's cloud",
