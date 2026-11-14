@@ -1,11 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Add-on for repos with CI: only auto-merge once checks pass. Extend after the default preset.",
-  "packageRules": [
-    {
-      "description": "Overrides the default preset's ignoreTests for minor/patch auto-merges",
-      "matchUpdateTypes": ["minor", "patch"],
-      "ignoreTests": false
-    }
-  ]
+  "description": "Deprecated no-op: the default preset now waits for CI checks before auto-merging. Kept so repos still extending it don't break; drop it from their extends."
 }

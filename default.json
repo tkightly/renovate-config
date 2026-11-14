@@ -18,15 +18,13 @@
       "enabled": false
     },
     {
-      "description": "Auto-merge minor and patch bumps; repos have no CI, so don't wait for checks",
+      "description": "Auto-merge minor and patch bumps once CI checks pass",
       "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "ignoreTests": true
+      "automerge": true
     },
     {
-      "description": "Package and Actions auto-merges always wait for checks, so a repo without CI gets a PR instead; they also merge a night after image ones",
+      "description": "Package and Actions auto-merges happen a night after image ones",
       "matchManagers": ["gomod", "npm", "github-actions"],
-      "ignoreTests": false,
       "automergeSchedule": ["* 22-23 * * 6", "* 0-7 * * 0"]
     },
     {
