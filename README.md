@@ -9,6 +9,7 @@ Each stack repo extends it from its own `renovate.json`:
 ```
 
 - Minor and patch image bumps auto-merge once CI checks pass, only between 22:00 Friday and 08:00 Saturday London time (each merge redeploys its stack); majors open a PR. A bump whose checks fail stays open and is assigned for review.
+- Every minor and patch PR, whichever manager, gets an `automerge` label, so PRs that will merge themselves stand out from ones waiting on review.
 - PRs that need review are assigned to @tkightly, who is also requested as a reviewer; auto-merged ones aren't (`assignAutomerge` defaults to false and covers both).
 - Every PR body mentions @tkightly (`prBodyNotes`), so all Renovate PRs across repos, auto-merging ones included, show up under [Mentioned](https://github.com/pulls/mentioned).
 - Dockerfile `FROM` tags, Go modules, npm packages and GitHub Actions are updated too. Actions include `uses:` pins of reusable workflows, such as `tkightly/shared-workflows/...@v1.1.0`.
