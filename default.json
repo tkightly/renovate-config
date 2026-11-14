@@ -19,9 +19,10 @@
       "enabled": false
     },
     {
-      "description": "Auto-merge minor and patch bumps once CI checks pass",
+      "description": "Auto-merge minor and patch bumps once CI checks pass, labelled so they stand out in PR lists",
       "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
+      "automerge": true,
+      "addLabels": ["automerge"]
     },
     {
       "description": "Package and Actions auto-merges happen a night after image ones",
