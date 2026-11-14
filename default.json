@@ -6,6 +6,7 @@
   "prHourlyLimit": 0,
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
+  "prBodyNotes": ["cc @tkightly"],
   "automergeSchedule": ["* 22-23 * * 5", "* 0-7 * * 6"],
   "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions"],
   "postUpdateOptions": ["gomodTidy"],
