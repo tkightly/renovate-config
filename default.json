@@ -7,8 +7,8 @@
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
   "prBodyNotes": ["cc @tkightly"],
-  "automergeSchedule": ["* 22-23 * * 5", "* 0-7 * * 6"],
-  "schedule": ["* 18-23 * * 5", "* * * * 6", "* 0-7 * * 0"],
+  "automergeSchedule": ["* * * * 0,6"],
+  "schedule": ["* * * * 0,6"],
   "updateNotScheduled": false,
   "rebaseWhen": "conflicted",
   "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions", "custom.regex"],
@@ -36,11 +36,6 @@
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
       "addLabels": ["automerge"]
-    },
-    {
-      "description": "Package and Actions auto-merges happen a night after image ones",
-      "matchManagers": ["gomod", "npm", "github-actions", "custom.regex"],
-      "automergeSchedule": ["* 22-23 * * 6", "* 0-7 * * 0"]
     },
     {
       "description": "One PR for all non-major Go module bumps",
