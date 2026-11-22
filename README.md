@@ -19,7 +19,7 @@ Each stack repo extends it from its own `renovate.json`:
 - Branches are only rebased when they conflict (`rebaseWhen: conflicted`). With automerge on, the default rebases every open branch whenever main moves, re-running all its CI each time; main's own CI still tests the merged result.
 - Repos with path-filtered workflows need every file Renovate touches (package and module files, Dockerfiles, Compose files, workflows) to trigger at least one of them, so no Renovate PR is left without checks.
 - `@playwright/test` gets a `Playwright` PR of its own, which also bumps the `mcr.microsoft.com/playwright:vX.Y.Z-...` image pinned in workflows (a regex custom manager): the image only has its own version's browsers, so the two have to move together.
-- `registry.internal.taucetifive.com` and `ghcr.io/tkightly` images are skipped (versioned by their own CI).
+- Our own `ghcr.io/tkightly/*` images are updated too, labelled `own-image`. Their releases come from release-please (semver tags such as `1.0.0`), so stacks pin a version and get a PR when a new one is published; minor and patch bumps auto-merge like any other image. The images are private, so Renovate reads them with `GHCR_READ_TOKEN`: a classic GitHub token with only `read:packages`, stored as a secret in the Mend developer portal (never in a repo). Without it, Renovate can't see their tags.
 - No hourly cap on new PRs (`config:recommended` allows 2 an hour, which left updates queued as "Rate-Limited" on the Dependency Dashboard); the default limit of 10 open PRs still applies.
 
 `:dockerfile` and `:ci` are now deprecated no-ops kept for compatibility; drop them from `extends`.

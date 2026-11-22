@@ -13,6 +13,15 @@
   "rebaseWhen": "conflicted",
   "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions", "custom.regex"],
   "postUpdateOptions": ["gomodTidy"],
+  "hostRules": [
+    {
+      "description": "Read our private GHCR images' tags. GHCR_READ_TOKEN is a classic token with only read:packages, stored as a secret in the Mend developer portal",
+      "hostType": "docker",
+      "matchHost": "ghcr.io",
+      "username": "tkightly",
+      "password": "{{ secrets.GHCR_READ_TOKEN }}"
+    }
+  ],
   "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "customManagers": [
     {
@@ -26,10 +35,10 @@
   ],
   "packageRules": [
     {
-      "description": "Self-built images: versioned by our own CI, and private or not reachable from Mend's cloud",
+      "description": "Our own images on GHCR are released with semver by release-please, so stacks pin them (e.g. :1.0.0) and get a PR per release. Major bumps wait for review like any other",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["registry.internal.taucetifive.com/**", "ghcr.io/tkightly/**"],
-      "enabled": false
+      "matchPackageNames": ["ghcr.io/tkightly/**"],
+      "addLabels": ["own-image"]
     },
     {
       "description": "Auto-merge minor and patch bumps once CI checks pass, labelled so they stand out in PR lists",
