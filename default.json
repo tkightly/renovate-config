@@ -7,8 +7,8 @@
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
   "prBodyNotes": ["cc @tkightly"],
+  "schedule": ["* * * * 6", "* 0-17 * * 0"],
   "automergeSchedule": ["* * * * 0,6"],
-  "schedule": ["* * * * 0,6"],
   "updateNotScheduled": false,
   "rebaseWhen": "conflicted",
   "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions", "custom.regex"],
@@ -39,6 +39,12 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/tkightly/**"],
       "addLabels": ["own-image"]
+    },
+    {
+      "description": "Majors are raised as soon as they're released and are never auto-merged",
+      "matchUpdateTypes": ["major"],
+      "schedule": ["at any time"],
+      "automerge": false
     },
     {
       "description": "Auto-merge minor and patch bumps once CI checks pass, labelled so they stand out in PR lists",

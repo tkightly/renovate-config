@@ -8,14 +8,16 @@ Each stack repo extends it from its own `renovate.json`:
 { "extends": ["github>tkightly/renovate-config"] }
 ```
 
-- Minor and patch image bumps auto-merge once CI checks pass, at any time on Saturday or Sunday London time (each merge redeploys its stack); majors open a PR. A bump whose checks fail stays open and is assigned for review.
+- Minor and patch bumps have a weekly window, London time: PRs are raised on Saturday or before 18:00 on Sunday (`schedule`), and auto-merge once CI checks pass, any time on Saturday or Sunday (`automergeSchedule`; each merge redeploys its stack). Raising stops six hours before auto-merge does, so the last PRs still have time to pass CI and be merged. A bump whose checks fail stays open and is assigned for review.
+- Majors are raised as soon as they're released (`schedule: ["at any time"]`) and never auto-merge.
+- For each repo, turn on Settings → General → "Allow auto-merge", and add a branch protection rule (or ruleset) on the default branch that requires its CI check. Renovate then enables GitHub's own auto-merge on each PR, so it merges as soon as CI passes. Without that, Renovate only merges on its next run after CI goes green, and a PR whose CI finishes after the last run of the weekend waits a whole week.
 - Every minor and patch PR, whichever manager, gets an `automerge` label, so PRs that will merge themselves stand out from ones waiting on review.
 - PRs that need review are assigned to @tkightly, who is also requested as a reviewer; auto-merged ones aren't (`assignAutomerge` defaults to false and covers both).
 - Every PR body mentions @tkightly (`prBodyNotes`), so all Renovate PRs across repos, auto-merging ones included, show up under [Mentioned](https://github.com/pulls/mentioned).
 - Dockerfile `FROM` tags, Go modules, npm packages and GitHub Actions are updated too. Actions include `uses:` pins of reusable workflows, such as `tkightly/shared-workflows/...@v1.1.0`.
 - Non-major Go, npm and Actions bumps are grouped into one PR per manager and auto-merge in the same weekend window, also once CI checks pass.
 - Every stack repo needs CI that runs on `pull_request`: with no checks, Renovate never auto-merges and never assigns the PR, so it sits open unnoticed.
-- Renovate only creates and updates branches on Saturday and Sunday (`schedule`, with `updateNotScheduled: false`), the same window as auto-merge. Each PR's CI then runs about once a week instead of after every upstream release. Security fixes ignore the schedule, and the Dependency Dashboard can create a pending update straight away.
+- Outside the window, Renovate doesn't create or update minor and patch branches (`updateNotScheduled: false`), so each PR's CI runs about once a week instead of after every upstream release. Security fixes ignore the schedule, and the Dependency Dashboard can create a pending update straight away.
 - Branches are only rebased when they conflict (`rebaseWhen: conflicted`). With automerge on, the default rebases every open branch whenever main moves, re-running all its CI each time; main's own CI still tests the merged result.
 - Repos with path-filtered workflows need every file Renovate touches (package and module files, Dockerfiles, Compose files, workflows) to trigger at least one of them, so no Renovate PR is left without checks.
 - `@playwright/test` gets a `Playwright` PR of its own, which also bumps the `mcr.microsoft.com/playwright:vX.Y.Z-...` image pinned in workflows (a regex custom manager): the image only has its own version's browsers, so the two have to move together.
