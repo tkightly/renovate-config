@@ -35,9 +35,10 @@
   ],
   "packageRules": [
     {
-      "description": "Our own images on GHCR are released with semver by release-please, so stacks pin them (e.g. :1.0.0) and get a PR per release. Major bumps wait for review like any other",
+      "description": "Our own images on GHCR are released with semver by release-please, so stacks pin them (e.g. :1.0.0). An app's images (e.g. backend and frontend) are released together, so a stack bumps all of them in one PR and deploys them in step. Major bumps wait for review like any other",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/tkightly/**"],
+      "groupName": "own images",
       "addLabels": ["own-image"]
     },
     {
