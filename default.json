@@ -41,6 +41,11 @@
       "addLabels": ["own-image"]
     },
     {
+      "description": "Dockerfile base image bumps change what an image ships, so they're fix(deps) and release-please cuts a release for them",
+      "matchManagers": ["dockerfile"],
+      "semanticCommitType": "fix"
+    },
+    {
       "description": "Majors are raised as soon as they're released and are never auto-merged",
       "matchUpdateTypes": ["major"],
       "schedule": ["at any time"],
