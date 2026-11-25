@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate preset for Arcane-deployed compose stacks and app repos",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", ":semanticCommits"],
   "timezone": "Europe/London",
   "prHourlyLimit": 0,
   "assignees": ["tkightly"],
@@ -35,10 +35,16 @@
   ],
   "packageRules": [
     {
-      "description": "Our own images on GHCR are released with semver by release-please, so stacks pin them (e.g. :1.0.0) and get a PR per release. Major bumps wait for review like any other",
+      "description": "Our own images on GHCR are released with semver by release-please, so stacks pin them (e.g. :1.0.0). An app's images (e.g. backend and frontend) are released together, so a stack bumps all of them in one PR and deploys them in step. Major bumps wait for review like any other",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/tkightly/**"],
+      "groupName": "own images",
       "addLabels": ["own-image"]
+    },
+    {
+      "description": "Dockerfile base image bumps change what an image ships, so they're fix(deps) and release-please cuts a release for them",
+      "matchManagers": ["dockerfile"],
+      "semanticCommitType": "fix"
     },
     {
       "description": "Majors are raised as soon as they're released and are never auto-merged",
