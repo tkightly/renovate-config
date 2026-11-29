@@ -68,6 +68,22 @@
       "addLabels": ["automerge"]
     },
     {
+      "description": "Wait 3 days before raising a minor or patch bump, so a bad release is usually pulled or patched before we adopt it. Majors are raised straight away (and never auto-merged). Renovate holds an update until the registry's release timestamp is old enough",
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "No wait where there's no release timestamp, as Renovate would hold those updates forever: GHCR and the other non-Docker-Hub registries (lscr.io, quay.io, ...) don't return one for images",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^[^/]+\\.[^/]+\\//", "!/^(docker\\.io|index\\.docker\\.io|registry-1\\.docker\\.io)\\//"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "No wait for our own releases (images, shared workflows, presets): we know when they're good",
+      "matchPackageNames": ["ghcr.io/tkightly/**", "tkightly/**"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
       "description": "One PR for all non-major Go module bumps",
       "matchManagers": ["gomod"],
       "matchUpdateTypes": ["minor", "patch"],
