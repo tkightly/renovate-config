@@ -11,7 +11,10 @@
   "automergeSchedule": ["* * * * 0,6"],
   "updateNotScheduled": false,
   "rebaseWhen": "conflicted",
-  "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions", "custom.regex"],
+  "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions", "custom.regex", "kubernetes", "kustomize", "argocd"],
+  "kubernetes": {
+    "managerFilePatterns": ["/(^|/)deploy/.+\\.ya?ml$/"]
+  },
   "postUpdateOptions": ["gomodTidy"],
   "hostRules": [
     {
@@ -40,6 +43,12 @@
       "matchPackageNames": ["ghcr.io/tkightly/**"],
       "groupName": "own images",
       "addLabels": ["own-image"]
+    },
+    {
+      "description": "In Kubernetes manifests our own images are deployed by tkightly/shared-workflows' deploy-tag.yml, which sets the overlay's newTag when a release is published, so Renovate leaves them alone. Compose stacks still get them from the rule above",
+      "matchManagers": ["kubernetes", "kustomize"],
+      "matchPackageNames": ["ghcr.io/tkightly/**"],
+      "enabled": false
     },
     {
       "description": "Dockerfile base image bumps change what an image ships, so they're fix(deps) and release-please cuts a release for them",
