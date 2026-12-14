@@ -7,7 +7,7 @@
   "assignees": ["tkightly"],
   "reviewers": ["tkightly"],
   "prBodyNotes": ["cc @tkightly"],
-  "schedule": ["* * * * 6", "* 0-17 * * 0"],
+  "schedule": ["* 0-5 * * 6"],
   "automergeSchedule": ["* * * * 0,6"],
   "updateNotScheduled": false,
   "rebaseWhen": "conflicted",
