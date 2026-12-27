@@ -9,7 +9,8 @@
   "prBodyNotes": ["cc @tkightly"],
   "schedule": ["* 0-5 * * 6"],
   "automergeSchedule": ["* * * * 0,6"],
-  "updateNotScheduled": false,
+  "updateNotScheduled": true,
+  "platformAutomerge": false,
   "rebaseWhen": "conflicted",
   "enabledManagers": ["docker-compose", "dockerfile", "gomod", "npm", "github-actions", "custom.regex", "kubernetes", "kustomize", "argocd"],
   "kubernetes": {
@@ -62,7 +63,7 @@
       "automerge": false
     },
     {
-      "description": "Auto-merge minor and patch bumps once CI checks pass, labelled so they stand out in PR lists",
+      "description": "Renovate itself merges minor and patch bumps once every CI check passes (platformAutomerge is off, so GitHub never merges them early), labelled so they stand out in PR lists",
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
       "addLabels": ["automerge"]
