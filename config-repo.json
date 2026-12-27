@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "For repos that only hold configuration (manifests, charts), with nothing to build or test. Extend it after the default preset. Minor and patch bumps come as one PR, which Renovate merges in the run that raises it without waiting for checks: the versions come from the registry, so the image exists. Majors still wait for review",
+  "ignoreTests": true,
+  "packageRules": [
+    {
+      "description": "One PR for all minor and patch bumps, so they merge in a single run (Renovate merges only one or two PRs a run)",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "non-major updates"
+    }
+  ]
+}
